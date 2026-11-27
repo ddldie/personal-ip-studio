@@ -1,0 +1,45 @@
+# Private inputs and generated deliveries
+inputs/
+photos/
+private/
+outputs/
+deliveries/
+work/
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.mp4
+*.mp3
+*.wav
+*.zip
+*.log
+
+# Credentials and machine-local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+secrets*.json
+*.local.*
+.codex/
+.claude/
+.vscode/
+.idea/
+
+# Python and operating-system caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.DS_Store
+Thumbs.db
+desktop.ini
+dist/
+build/
