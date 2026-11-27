@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>个人 IP · 品牌视觉看图册</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; background:#faf9f6; color:#282922; font:16px/1.6 "Inter","Microsoft YaHei",sans-serif }
+main { max-width:1120px; margin:auto; padding:clamp(16px,4vw,52px) }
+header { border-bottom:1px solid #d0cfc7; padding:0 0 20px }
+h1 { font-size:clamp(24px,4vw,42px); font-weight:650; margin:0 0 16px }
+h2 { font-size:clamp(18px,2.5vw,26px); margin:22px 0 12px }
+nav,.actions { display:flex; align-items:center; flex-wrap:wrap; gap:8px }
+select,button { font:inherit; color:inherit; background:white; border:1px solid #aaa99e; border-radius:7px; padding:6px 12px }
+select { max-width:100% }
+button:enabled,select { cursor:pointer }
+button:disabled { opacity:.4 }
+nav span { margin-left:auto; font-variant-numeric:tabular-nums }
+.picture { display:grid; place-items:center; padding:8px; background:#eeeee9; border-radius:8px }
+.picture img { display:block; width:auto; height:auto; max-width:100%; max-height:68vh; object-fit:contain }
+.actions { margin-top:12px; font-size:14px }
+.actions span { margin-right:auto }
+a { color:#334f48; text-underline-offset:3px }
+summary { cursor:pointer; color:#334f48 }
+pre,.method { white-space:pre-wrap; overflow-wrap:anywhere }
+pre { background:white; padding:12px; border-left:3px solid #c9c9bc; font:inherit }
+.palette { padding:0; display:flex; flex-wrap:wrap; gap:12px 24px }
+.palette li { list-style:none; display:flex; align-items:center; gap:8px }
+.palette i { width:32px; height:32px; border:1px solid #0002; border-radius:4px }
+@media (max-width:550px) { nav label { width:100% } select { width:100% } }
+</style>
+<main>
+<header><h1>品牌视觉看图册</h1>
+<nav aria-label="浏览作品" hidden>
+<label><select id="jump" aria-label="选择作品"><!--OPTIONS--></select></label>
+<button type="button" id="prev">上一张</button><button type="button" id="next">下一张</button>
+<span id="count" aria-live="polite"></span>
+</nav></header>
+<!--PAGES-->
+</main>
+<script>
+const pages = [...document.querySelectorAll("article")];
+const jump = document.getElementById("jump");
+const prev = document.getElementById("prev");
+const next = document.getElementById("next");
+function show() {
+  const index = Math.max(0, pages.findIndex(page => "#" + page.id === location.hash));
+  pages.forEach((page, i) => { page.hidden = i !== index; });
+  jump.selectedIndex = index;
+  prev.disabled = index === 0;
+  next.disabled = index === pages.length - 1;
+  document.getElementById("count").textContent = (index + 1) + " / " + pages.length;
+  window.scrollTo(0, 0);
+}
+function go(index) {
+  if (pages[index]) location.hash = pages[index].id;
+}
+prev.onclick = () => go(jump.selectedIndex - 1);
+next.onclick = () => go(jump.selectedIndex + 1);
+jump.onchange = () => go(jump.selectedIndex);
+window.addEventListener("hashchange", show);
+document.querySelector("nav").hidden = false;
+show();
+</script>
+</html>
